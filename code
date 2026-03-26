@@ -1,1 +1,64 @@
+#include <iostream>
+using namespace std;
 
+// Base class
+class Device {
+public:
+    string brand;
+    string model;
+
+    Device(string b, string m) {
+        brand = b;
+        model = m;
+    }
+};
+
+// Smartphone class
+class Smartphone : public Device {
+public:
+    string os;
+    float screenSize;
+
+    Smartphone(string b, string m, string o, float s)
+        : Device(b, m) {
+        os = o;
+        screenSize = s;
+    }
+
+    void print() {
+        cout << "Smartphone:\n";
+        cout << brand << " " << model << endl;
+        cout << "OS: " << os << endl;
+        cout << "Screen: " << screenSize << " inches\n\n";
+    }
+};
+
+// Laptop class
+class Laptop : public Device {
+public:
+    int ram;
+    string cpu;
+
+    Laptop(string b, string m, int r, string c)
+        : Device(b, m) {
+        ram = r;
+        cpu = c;
+    }
+
+    void print() {
+        cout << "Laptop:\n";
+        cout << brand << " " << model << endl;
+        cout << "RAM: " << ram << " GB\n";
+        cout << "CPU: " << cpu << "\n\n";
+    }
+};
+
+int main() {
+    Smartphone s1("Apple", "iPhone 13", "iOS", 6.1);
+    Laptop l1("Lenovo", "IdeaPad", 8, "Intel i5");
+
+    s1.print();
+    l1.print();
+
+    return 0;
+}
